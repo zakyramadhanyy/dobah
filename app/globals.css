@@ -83,5 +83,20 @@
 
 .has-fade-in { opacity: 0; }
 
+/* Layar pembuka: --hole adalah jari-jari lubang di tengah, dengan tepi emas tipis */
+.intro {
+  --hole: -4px;
+  background: radial-gradient(circle at 50% 50%, transparent var(--hole), var(--color-gold) calc(var(--hole) + 1px), var(--color-gold) calc(var(--hole) + 3px), var(--color-espresso) calc(var(--hole) + 4px));
+  /* Pengaman: tetap hilang kalau JavaScript gagal dimuat */
+  animation: intro-failsafe 0s 12s forwards;
+}
+@keyframes intro-failsafe { to { visibility: hidden; } }
+/* Halaman terkunci selama layar pembuka ada (paling lama 12 detik) */
+html:has([data-intro]) { animation: intro-lock 12s; }
+@keyframes intro-lock { from, to { overflow: hidden; } }
+.intro-mark { animation: intro-mark 1s cubic-bezier(.3, 1.35, .5, 1) backwards; }
+@keyframes intro-mark { from { transform: rotate(-300deg) scale(0); } }
+@media (prefers-reduced-motion: reduce) { .intro-mark { animation: none; } }
+
 /* Topeng tiap baris teks: ruang ekstra supaya ekor huruf (g, p, y) tidak terpotong */
 .split-line-mask { padding-bottom: 0.18em; margin-bottom: -0.18em; }
