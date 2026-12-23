@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+/* inline: variabel next/font baru tersedia di <body>, jadi jangan diselesaikan di :root */
+@theme inline {
+  --font-classic: Optima, var(--font-classic-fallback), serif;
+  --font-simula: var(--font-accent), serif;
+}
+
+@theme {
+  /* Skala tipografi fluid */
+  --text-sm: clamp(0.75rem, 0.5278rem + 0.463vw, 0.875rem);
+  --text-base: clamp(0.875rem, 0.6528rem + 0.463vw, 1rem);
+  --text-lg: clamp(1rem, 0.7778rem + 0.463vw, 1.125rem);
+  --text-xl: clamp(1.25rem, 1.05rem + 0.45vw, 1.375rem);
+  --text-2xl: clamp(1.25rem, 0.3611rem + 1.8519vw, 1.75rem);
+  --text-3xl: clamp(2rem, 1.72rem + 1.14vw, 2.75rem);
+
+  /* Diturunkan dari logo & foto Donat Bahagia: cokelat, karamel, krim */
+  --color-milk: #fbf6ee;
+  --color-cream: #f0dfc8;
+  --color-sand: #ead9bf;
+  --color-gold: #dba75f;
+  --color-caramel: #9c5f1e;
+  --color-mocha: #4a2f1c;
+  --color-cocoa: #2a180e;
+  --color-espresso: #1a0f09;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-black);
+    color: var(--color-milk);
+    font-family: var(--font-body), sans-serif;
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    letter-spacing: 0.2px;
+  }
+  button { cursor: pointer; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid var(--color-cream); outline-offset: 4px; }
+}
+
+@utility app-container {
+  max-width: 1305px;
+  padding-inline: 1.5rem;
+  margin-inline: auto;
+}
+
+@utility bg-blur {
+  background-color: #4a2f1c99;
+  backdrop-filter: blur(10px);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+/* Garis bawah: keluar ke kanan, lalu masuk lagi dari kiri */
+.hover-underline-animation {
+  display: inline-block;
+  position: relative;
+}
+.hover-underline-animation::before,
+.hover-underline-animation::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  border-bottom: 1px solid;
+  transform-origin: 100% 100%;
+}
+.hover-underline-animation::before { transform: scaleX(1); transition: transform 0.25s ease-out; }
+.hover-underline-animation::after { transform: scaleX(0); transition: transform 0.35s ease-out; }
+.hover-underline-animation:hover::before { transform: scaleX(0); }
+.hover-underline-animation:hover::after {
+  transform: scaleX(1);
+  transform-origin: 0 100%;
+  transition: transform 0.35s ease-out 0.4s;
+}
+
+.has-fade-in { opacity: 0; }

@@ -1,0 +1,17 @@
+# dependensi
+node_modules
+
+# hasil build
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+
+# lingkungan lokal
+.env*
+!.env.example
+.vercel
+
+# lain-lain
+.DS_Store
+*.log
