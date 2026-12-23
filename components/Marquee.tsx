@@ -5,6 +5,9 @@ import { cn } from "@/lib/cn";
 
 type Props = { children: React.ReactNode; direction?: "left" | "right"; speed?: number; slowOnHover?: boolean };
 
+/** Salinan tetap bisa disorot dan diklik, tetapi dilewati tombol Tab. */
+const skipTab = (el: HTMLDivElement | null) => el?.querySelectorAll<HTMLElement>("a, button").forEach((x) => { x.tabIndex = -1; });
+
 /** Isi digandakan secukupnya, lalu digeser tepat satu lebar isi dan diulang tanpa sambungan. speed = px/detik. */
 export default function Marquee({ children, direction = "left", speed = 20, slowOnHover = false }: Props) {
   const box = useRef<HTMLDivElement>(null);
@@ -45,7 +48,7 @@ export default function Marquee({ children, direction = "left", speed = 20, slow
         onMouseLeave={() => setRate(1)}
       >
         {Array.from({ length: copies }, (_, i) => (
-          <div key={i} ref={i === 0 ? item : undefined} inert={i > 0} className="inline-flex shrink-0 whitespace-normal">{children}</div>
+          <div key={i} ref={i === 0 ? item : skipTab} aria-hidden={i > 0} className="inline-flex shrink-0 whitespace-normal">{children}</div>
         ))}
       </div>
     </div>

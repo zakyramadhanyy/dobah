@@ -5,6 +5,7 @@ import "swiper/css";
 import "swiper/css/effect-fade";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
+import ScrollMotion from "@/components/ScrollMotion";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         {children}
         <Footer />
+        <ScrollMotion />
       </body>
     </html>
   );

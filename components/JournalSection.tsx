@@ -2,6 +2,7 @@
 import Image from "next/image";
 import { motion } from "motion/react";
 import { instagram, journals } from "@/lib/content";
+import HoverCard from "./HoverCard";
 import Marquee from "./Marquee";
 import { TextLink } from "./primitives";
 
@@ -9,9 +10,12 @@ function StoryCard({ post }: { post: (typeof journals)[number] }) {
   return (
     <article className="w-[320px] shrink-0 snap-start max-[825px]:w-[72vw] max-[825px]:max-w-[300px]">
       <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="text-cream">
-        <div className="relative aspect-[298/409]">
-          <Image src={post.image} alt="" fill quality={90} sizes="320px" className="object-cover" />
-        </div>
+        {/* Foto ikut bisa diklik; pembaca layar cukup memakai link teks di bawahnya. */}
+        <a href={post.href} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true" className="block">
+          <HoverCard label={post.tag} meta="Buka di Instagram" className="aspect-[298/409]">
+            <Image src={post.image} alt="" fill quality={90} sizes="340px" className="object-cover" />
+          </HoverCard>
+        </a>
         <div className="mt-[24px] min-[825px]:mt-[40px]">
           <h3 className="font-classic mb-[10px] min-h-[2lh] text-xl">{post.title}</h3>
           <p className="mb-[20px] line-clamp-4 min-h-[3lh] text-base leading-[1.6]">{post.text}</p>
@@ -29,11 +33,12 @@ export default function JournalSection() {
   const cards = journals.map((post) => <StoryCard key={post.title} post={post} />);
   return (
     <section id="cerita" className="bg-espresso py-[80px] min-[825px]:py-[135px]">
-      <div className="mb-[40px] px-8 min-[825px]:mb-[100px] lg:px-16">
+      <div className="mb-[40px] px-8 min-[825px]:mb-[72px] lg:px-16">
         <div className="flex items-center justify-between gap-[20px] text-cream max-[678px]:flex-col max-[678px]:items-start max-[678px]:gap-[12px]">
-          <h2 className="font-classic text-xl max-[825px]:text-3xl">Cerita dari dapur dan meja kami</h2>
+          <h2 data-lines className="font-classic text-xl max-[825px]:text-3xl">Cerita dari dapur dan meja kami</h2>
           <TextLink href={instagram} target="_blank" rel="noreferrer">Lihat semua di Instagram</TextLink>
         </div>
+        <span data-rule="x" aria-hidden="true" className="mt-[32px] block h-px bg-gold/50" />
       </div>
       {/* Mobile: digeser dengan jari. Desktop: berjalan otomatis. */}
       <div className="no-scrollbar flex snap-x snap-mandatory scroll-px-8 gap-[20px] overflow-x-auto px-8 min-[825px]:hidden">{cards}</div>

@@ -44,8 +44,8 @@ export default function TableSpots() {
 
   const intro = (
     <>
-      <h2 className="font-classic text-xl max-[825px]:text-3xl">{table.title}</h2>
-      <p className="mt-[4px] mb-[16px]">{table.tagline}</p>
+      <h2 data-lines className="font-classic text-xl max-[825px]:text-3xl">{table.title}</h2>
+      <p data-lines className="mt-[4px] mb-[16px]">{table.tagline}</p>
       <OutlineButton className="text-sm" onClick={() => setListOpen(true)}>Lihat daftar menu</OutlineButton>
     </>
   );
@@ -53,7 +53,7 @@ export default function TableSpots() {
   return (
     <section id="meja">
       <div className="relative overflow-hidden bg-espresso">
-        <div className="relative aspect-[2250/1193] w-full max-[825px]:left-[-14%] max-[825px]:w-[128%]">
+        <div data-zoom className="relative aspect-[2250/1193] w-full max-[825px]:left-[-14%] max-[825px]:w-[128%]">
           <Image src={table.image} alt="Meja kayu berisi donat Couverture Series dan minuman Choco Mint Series" fill quality={90} sizes="(min-width: 825px) 100vw, 128vw" className="object-cover" />
           {plates.map((p) => {
             const on = shown && active === p;

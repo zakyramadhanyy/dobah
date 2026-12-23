@@ -26,7 +26,7 @@ export default function HeroSlider() {
         onAutoplayTimeLeft={(_, __, left) => setProgress(Math.min(10, Math.max(0, Math.ceil((1 - left) * 10))))}
         className="has-fade-in relative h-[100svh] w-full"
       >
-        <div className="absolute inset-0 z-10 flex items-end justify-between px-8 py-16 max-[1100px]:flex-col max-[1100px]:items-center max-[1100px]:justify-end max-[1100px]:gap-[100px] max-[825px]:gap-[40px] max-[825px]:pb-[48px] lg:px-16">
+        <div data-hero-text className="absolute inset-0 z-10 flex items-end justify-between px-8 py-16 max-[1100px]:flex-col max-[1100px]:items-center max-[1100px]:justify-end max-[1100px]:gap-[100px] max-[825px]:gap-[40px] max-[825px]:pb-[48px] lg:px-16">
           <div className="max-w-[314px] text-milk max-[1100px]:text-center min-[825px]:max-w-[578px] min-[1100px]:max-w-[748px]">
             {/* Semua teks ditumpuk di sel yang sama: yang lama keluar dulu, lalu yang baru naik masuk. */}
             <div className="grid items-end">
@@ -52,7 +52,7 @@ export default function HeroSlider() {
         {heroSlides.map((slide, i) => (
           <SwiperSlide key={slide.image} className="bg-espresso">
             {/* Mobile: foto mengisi bagian atas supaya donatnya utuh, lalu melebur ke latar tempat judul berada. */}
-            <div className="relative h-full w-full max-[825px]:h-[64svh]">
+            <div data-hero-media className="relative h-full w-full max-[825px]:h-[64svh]">
               <div className="absolute inset-0 z-1 bg-black/30 max-[825px]:bg-linear-to-t max-[825px]:from-espresso max-[825px]:via-transparent max-[825px]:via-40% max-[825px]:to-espresso/40" />
               <Image src={slide.image} alt="" fill quality={90} sizes="(min-width: 825px) 100vw, 125vh" preload={i === 0} className="object-cover max-[825px]:object-[var(--focus)_50%]" style={{ "--focus": slide.focus } as React.CSSProperties} />
             </div>

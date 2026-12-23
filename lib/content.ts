@@ -27,9 +27,20 @@ export const about = {
   text: "Setiap donat dibuat dari hati oleh para pengrajin bahagia. Kami meracik rasa yang akrab di lidah Indonesia, manis maupun gurih, lalu menyajikannya segar untuk menemani momen kecil yang ingin kamu ingat.",
 };
 
+// label dan meta muncul saat kartu galeri disorot kursor.
 export const galleryRows = [
-  ["tray", "icing", "gallery-brew", "podium"].map(img),
-  ["storefront", "matcha-kogane", "baker", "plate"].map(img),
+  [
+    { image: img("tray"), label: "Couverture Series", meta: "Disajikan segar" },
+    { image: img("icing"), label: "Chocomint Frost", meta: "Dihias dengan tangan" },
+    { image: img("gallery-brew"), label: "Choco Mint Brew", meta: "Choco Mint Series" },
+    { image: img("podium"), label: "Empat rasa couverture", meta: "Couverture Series" },
+  ],
+  [
+    { image: img("storefront"), label: "Selamat berbahagia", meta: "Toko Dobah" },
+    { image: img("matcha-kogane"), label: "Matcha Kogane", meta: "Couverture Series" },
+    { image: img("baker"), label: "Para pengrajin bahagia", meta: "Dapur Dobah" },
+    { image: img("plate"), label: "Teman jeda sore", meta: "Meja Dobah" },
+  ],
 ];
 
 export const dishes = [

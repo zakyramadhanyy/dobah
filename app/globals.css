@@ -82,3 +82,6 @@
 }
 
 .has-fade-in { opacity: 0; }
+
+/* Topeng tiap baris teks: ruang ekstra supaya ekor huruf (g, p, y) tidak terpotong */
+.split-line-mask { padding-bottom: 0.18em; margin-bottom: -0.18em; }
